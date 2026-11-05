@@ -4,23 +4,6 @@
 
 ---@type LazySpec
 return {
-  -- added
-  {
-    "obsidian-nvim/obsidian.nvim",
-    version = "*", -- use latest release, remove to use latest commit
-    ---@module 'obsidian'
-    ---@type obsidian.config
-    opts = {
-      legacy_commands = false, -- this will be removed in 4.0.0
-      workspaces = {
-        {
-          name = "codewaves",
-          path = "~/Documents/codewaves/",
-        },
-      },
-    },
-  },
-  -- end added
   -- override
   -- keep which-key popup full-size instead of shrinking near the bottom of the screen
   { "folke/which-key.nvim", opts = { win = { no_overlap = false } } },
