@@ -22,6 +22,9 @@ return {
   },
   -- end added
   -- override
+  -- keep which-key popup full-size instead of shrinking near the bottom of the screen
+  { "folke/which-key.nvim", opts = { win = { no_overlap = false } } },
+
   -- end override
   --
 

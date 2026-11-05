@@ -37,12 +37,22 @@ return {
     },
     -- enable servers that you already have installed without mason
     servers = {
-      -- "pyright"
+      "postgres_lsp",
+      "gdscript",
+      "csharp_ls",
     },
     -- customize language server configuration passed to `vim.lsp.config`
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
     config = {
-      -- ["*"] = { capabilities = {} }, -- modify default LSP client settings such as capabilities
+      postgres_lsp = {
+        cmd = { vim.fn.expand "~/.local/share/nvim/mason/bin/postgres-language-server", "lsp-proxy" },
+        root_markers = { ".git", "Cargo.toml", "migrations" },
+        workspace_required = false,
+        single_file_support = true,
+      },
+      csharp_ls = {
+        cmd = { "csharp-ls", "--features", "metadata-uris" },
+      },
     },
     -- customize how language servers are attached
     handlers = {
@@ -78,6 +88,10 @@ return {
     mappings = {
       n = {
         -- a `cond` key can provided as the string of a server capability to be required to attach, or a function with `client` and `bufnr` parameters from the `on_attach` that returns a boolean
+        ["<Leader>lG"] = {
+          function() require("snacks").picker.lsp_workspace_symbols() end,
+          desc = "Search workspace symbols (fuzzy)",
+        },
         gD = {
           function() vim.lsp.buf.declaration() end,
           desc = "Declaration of current symbol",

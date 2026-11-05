@@ -1,4 +1,3 @@
-if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
 
 -- AstroCore provides a central place to modify mappings, vim options, autocommands, and more!
 -- Configuration documentation can be found with `:h astrocore`
@@ -71,6 +70,16 @@ return {
             )
           end,
           desc = "Close buffer from tabline",
+        },
+
+        -- yank the full path of the current buffer to the system clipboard
+        ["<Leader>by"] = {
+          function()
+            local path = vim.fn.expand "%:p"
+            vim.fn.setreg("+", path)
+            require("astrocore").notify("Copied: " .. path)
+          end,
+          desc = "Yank buffer file path",
         },
 
         -- tables with just a `desc` key will be registered with which-key if it's installed

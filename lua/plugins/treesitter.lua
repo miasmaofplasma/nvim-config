@@ -16,6 +16,7 @@ return {
         "lua",
         "vim",
         "go",
+        "c_sharp",
         -- add more arguments for adding more treesitter parsers
       },
     },
